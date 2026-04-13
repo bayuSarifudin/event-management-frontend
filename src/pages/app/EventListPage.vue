@@ -1,12 +1,14 @@
 <script setup>
   import { ref, onMounted, watch } from 'vue'
   import { useEventsStore } from '@/stores/events'
+  import { useAuthStore } from '@/stores/auth'
   import { useRegistrationsStore } from '@/stores/registrations'
   import { useRouter } from 'vue-router'
   import { useDebounceFn } from '@vueuse/core'
 
   const eventsStore = useEventsStore()
   const registrationsStore = useRegistrationsStore()
+  const { user } = useAuthStore()
   const router = useRouter()
 
   const search = ref('')
@@ -17,7 +19,7 @@
     eventsStore.fetchEvents({
       page: currentPage.value,
       page_size: pageSize,
-      search: search.value || undefined,
+      name: search.value || undefined,
     })
   }
 
@@ -131,7 +133,7 @@
               {{ event.name }}
             </h3>
             <AppBadge
-              v-if="registrationsStore.isRegistered(event.id)"
+              v-if="registrationsStore.isRegistered(event.id, user?.id)"
               variant="success"
               size="sm"
               class="shrink-0"
