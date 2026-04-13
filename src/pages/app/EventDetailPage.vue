@@ -2,12 +2,14 @@
   import { ref, computed, onMounted } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { useEventsStore } from '@/stores/events'
+  import { useAuthStore } from '@/stores/auth'
   import { useRegistrationsStore } from '@/stores/registrations'
   import { useToast } from '@/composables/useToast'
 
   const route = useRoute()
   const router = useRouter()
   const eventsStore = useEventsStore()
+  const { user } = useAuthStore()
   const registrationsStore = useRegistrationsStore()
   const toast = useToast()
 
@@ -19,7 +21,7 @@
   const showRegisterModal = ref(false)
   const showUnregisterModal = ref(false)
 
-  const isRegistered = computed(() => registrationsStore.isRegistered(eventId))
+  const isRegistered = computed(() => registrationsStore.isRegistered(eventId, user?.id))
   const isFull = computed(() => event.value?.available_seats === 0)
 
   onMounted(async () => {

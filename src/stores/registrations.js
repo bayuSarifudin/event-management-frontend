@@ -10,7 +10,7 @@ export const useRegistrationsStore = defineStore('registrations', () => {
     loading.value = true
     try {
       const res = await registrationsApi.getAll()
-      registrations.value = res.data.data
+      registrations.value = res.data.results
     } finally {
       loading.value = false
     }
@@ -26,8 +26,11 @@ export const useRegistrationsStore = defineStore('registrations', () => {
     registrations.value = registrations.value.filter((r) => r.id !== registrationId)
   }
 
-  function isRegistered(eventId) {
-    return registrations?.value?.some((r) => r.event === eventId)
+  function isRegistered(eventId, userId) {
+    console.log(registrations?.value)
+    return registrations?.value?.find(
+      (val) => Number(val?.event) === Number(eventId) && Number(val?.user?.id) === Number(userId)
+    )
   }
 
   function getRegistrationId(eventId) {
