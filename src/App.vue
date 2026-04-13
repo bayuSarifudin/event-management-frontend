@@ -1,0 +1,4 @@
+<template>
+  <RouterView />
+  <ToastContainer />
+</template>
